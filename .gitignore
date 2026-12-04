@@ -1,0 +1,10 @@
+# Visual Studio
+.vs/
+
+# CMake
+out/
+build/
+CMakeUserPresets.json
+
+# Game saves
+saves/
