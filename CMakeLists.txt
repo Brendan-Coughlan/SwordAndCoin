@@ -8,6 +8,7 @@ project(SwordAndCoin
 add_executable(SwordAndCoin
 	src/main.cpp
 	src/game/Game.cpp
+	src/player/Player.cpp
 )
 
 target_compile_features(SwordAndCoin
