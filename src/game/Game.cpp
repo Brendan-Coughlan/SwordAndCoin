@@ -1,4 +1,5 @@
 #include "game/Game.hpp"
+#include "player/Player.hpp"
 #include <iostream>
 
 Game::Game() : running_(true) {}
