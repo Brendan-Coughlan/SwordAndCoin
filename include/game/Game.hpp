@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+#include "player/Player.hpp"
+
 class Game
 {
 public:
@@ -9,6 +11,7 @@ public:
 
 	bool isRunning() const;
 private:
+	Player player_;
 	bool running_ = true;
 
 	void displayMainMenu() const;
