@@ -1,11 +1,11 @@
-#include "game/Game.hpp"
-#include "player/Player.hpp"
 #include <iostream>
+#include "game/Game.hpp"
 
 Game::Game() : running_(true) {}
 
 void Game::init()
 {
+	registerCommands();
 	state_ = GameState::MAIN_MENU;
 }
 
@@ -17,22 +17,24 @@ void Game::run()
 		{
 		case GameState::MAIN_MENU:
 			displayMainMenu();
-
+			handleInput(mainMenuCommands_);
 			break;
 		case GameState::PLAYING:
-			// Game logic goes here
+			displayGameMenu();
+			handleInput(playingCommands_);
 			break;
 		case GameState::PAUSED:
-			// Pause logic goes here
+			displayPauseMenu();
+			handleInput(pausedCommands_);
 			break;
 		case GameState::EXIT:
-			stop();
+			exit();
 			break;
 		}
 	}
 }
 
-void Game::stop()
+void Game::exit()
 {
 	running_ = false;
 }
@@ -42,31 +44,58 @@ bool Game::isRunning() const
 	return running_;
 }
 
-void Game::getUserInput()
+void Game::registerCommands()
 {
-	int choice;
-	std::cin >> choice;
-	switch (choice)
+	// Main menu
+	mainMenuCommands_["start"] = [this]() { startNewGame(); };
+	mainMenuCommands_["load"] = [this]() { loadGame(); };
+	mainMenuCommands_["exit"] = [this]() { exitGame(); };
+
+	// Gameplay
+	//playingCommands_["character"] = [this]() { displayCharacter(); };
+	playingCommands_["pause"] = [this]() { pauseGame(); };
+	playingCommands_["exit"] = [this]() { exitGame(); };
+
+	// Pause menu
+	pausedCommands_["resume"] = [this]() { resumeGame(); };
+	pausedCommands_["menu"] = [this]() { returnToMainMenu(); };
+	pausedCommands_["exit"] = [this]() { exitGame(); };
+}
+
+void Game::handleInput(const CommandMap& commands)
+{
+	std::string input;
+	std::getline(std::cin, input);
+
+	auto command = commands.find(input);
+	if (command != commands.end())
 	{
-	case 1:
-		state_ = GameState::PLAYING;
-		break;
-	case 2:
-		// Load game logic goes here
-		break;
-	case 3:
-		state_ = GameState::EXIT;
-		break;
-	default:
-		std::cout << "Invalid choice. Please try again.\n";
-		break;
+		command->second();
+	}
+	else
+	{
+		std::cout << "Invalid command.\n";
 	}
 }
 
 void Game::displayMainMenu() const
 {
-	std::cout << "Sword & Coin\n";
-	std::cout << "1. New Game\n";
-	std::cout << "2. Load Game\n";
-	std::cout << "3. Exit\n";
+	std::cout << "Welcome to Sword & Coin!\n";
+}
+
+void Game::startNewGame()
+{
+	state_ = GameState::PLAYING;
+	std::cout << "Enter your name: ";
+}
+
+void Game::loadGame()
+{
+
+}
+
+void Game::exitGame()
+{
+	state_ = GameState::EXIT;
+	std::cout << "Thank you for playing!";
 }
