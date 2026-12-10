@@ -1,11 +1,10 @@
 ﻿#pragma once
 
-#include "player/Player.hpp"
-
 class Game
 {
 public:
     Game();
+	void init();
     void run();
 	void stop();
 
@@ -13,6 +12,9 @@ public:
 private:
 	Player player_;
 	bool running_ = true;
+	GameState state_ = GameState::MAIN_MENU;
+
+	void getUserInput();
 
 	void displayMainMenu() const;
 };
